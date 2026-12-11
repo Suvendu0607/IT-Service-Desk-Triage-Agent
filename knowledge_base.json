@@ -1,0 +1,111 @@
+{
+  "service_statuses": {
+    "vpn": {
+      "service": "Corporate VPN (GlobalProtect)",
+      "status": "operational",
+      "incident_id": null,
+      "message": "All VPN gateways operating normally."
+    },
+    "email": {
+      "service": "Corporate Email & Thunderbird",
+      "status": "operational",
+      "incident_id": null,
+      "message": "Mail servers and IMAP/SMTP relays healthy."
+    },
+    "software_access": {
+      "service": "Okta & Software Portal",
+      "status": "operational",
+      "incident_id": null,
+      "message": "SSO and access request workflows online."
+    }
+  },
+  "runbooks": [
+    {
+      "id": "RB-VPN-01",
+      "category": "vpn",
+      "title": "Internal Policy: VPN Connectivity Troubleshooting",
+      "source": "Company IT Runbook",
+      "requires_approval": false,
+      "content": "1. Verify the user has an active internet connection outside the VPN. 2. Check if GlobalProtect shows 'Authentication Failed' or 'Gateway Unreachable'. 3. Instruct the user to click 'Refresh Connection' or restart the GlobalProtect service. 4. If error 504 or certificate error persists after restart, escalate to Network-Ops."
+    },
+    {
+      "id": "RB-VPN-02",
+      "category": "vpn",
+      "title": "Ubuntu Desktop Help: Network & VPN Client Reset",
+      "source": "Ubuntu Desktop Help",
+      "requires_approval": false,
+      "content": "On Ubuntu Desktop, open Settings > Network > VPN. Toggle the VPN profile off and back on. If the client hangs, run 'sudo systemctl restart NetworkManager' in terminal and retry authentication."
+    },
+    {
+      "id": "RB-EMAIL-01",
+      "category": "email",
+      "title": "Mozilla Thunderbird Support: Automatic Account Configuration",
+      "source": "Mozilla Thunderbird Support",
+      "requires_approval": false,
+      "content": "Open Thunderbird > Account Settings > Account Actions > Add Mail Account. Enter full name, company email address, and password. Thunderbird will auto-detect IMAP (port 993, SSL/TLS) and SMTP (port 465, SSL/TLS). Verify OAuth2 is selected as the authentication method."
+    },
+    {
+      "id": "RB-EMAIL-02",
+      "category": "email",
+      "title": "Internal Policy: Shared Mailbox & Distribution List Access",
+      "source": "Company IT Runbook",
+      "requires_approval": true,
+      "content": "Requests to access shared mailboxes or executive distribution lists require manager approval and must be routed to the Messaging-Admin queue."
+    },
+    {
+      "id": "RB-SOFT-01",
+      "category": "software_access",
+      "title": "Internal Policy: Standard vs. Restricted Software Access",
+      "source": "Company IT Runbook",
+      "requires_approval": true,
+      "content": "Standard free tools (VS Code, Slack, Zoom) can be self-installed via the Company Software Center. Licensed or restricted tools (Adobe Creative Cloud, AWS Prod Console, Tableau, JetBrains) require manager approval and cost-center verification. Route all licensed/restricted access requests to IAM-Provisioning."
+    }
+  ],
+  "seed_tickets": [
+    {
+      "id": "TKT-101",
+      "requester": "alex.rivera@company.com",
+      "subject": "VPN won't connect",
+      "body": "VPN won't connect this morning. Keeps spinning.",
+      "expected_category": "vpn",
+      "expected_route_normal": "ask_clarification",
+      "expected_route_outage": "escalate_incident"
+    },
+    {
+      "id": "TKT-102",
+      "requester": "priya.patel@company.com",
+      "subject": "VPN failing on Ubuntu 22.04 with Gateway Unreachable",
+      "body": "I am on Ubuntu Desktop 22.04 trying to work from home. GlobalProtect says 'Gateway Unreachable' after I already checked my home Wi-Fi. Need access for a client demo in 1 hour.",
+      "expected_category": "vpn",
+      "expected_route_normal": "draft_reply",
+      "expected_route_outage": "escalate_incident"
+    },
+    {
+      "id": "TKT-103",
+      "requester": "marcus.chen@company.com",
+      "subject": "Setting up work email on new laptop",
+      "body": "Hi IT, I just got my new Linux laptop and need help setting up Mozilla Thunderbird for my work email.",
+      "expected_category": "email",
+      "expected_route_normal": "draft_reply",
+      "expected_route_outage": "draft_reply"
+    },
+    {
+      "id": "TKT-104",
+      "requester": "sarah.jenkins@company.com",
+      "subject": "Need access to Tableau and AWS Prod",
+      "body": "Please grant me access to Tableau Desktop and AWS Prod Console so I can pull Q4 metrics. My manager is David Kim.",
+      "expected_category": "software_access",
+      "expected_route_normal": "escalate_handoff",
+      "expected_route_outage": "escalate_handoff"
+    },
+    {
+      "id": "TKT-105",
+      "requester": "tom.holland@company.com",
+      "subject": "Need software installed",
+      "body": "Can someone give me access to the software I need for my project?",
+      "expected_category": "software_access",
+      "expected_route_normal": "ask_clarification",
+      "expected_route_outage": "ask_clarification"
+    }
+  ]
+}
